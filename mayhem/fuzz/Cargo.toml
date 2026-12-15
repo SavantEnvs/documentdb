@@ -1,0 +1,37 @@
+[package]
+name = "documentdb-gateway-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+futures = { version = "0.3", default-features = false, features = ["executor"] }
+bytes = "1"
+documentdb_gateway_core = { path = "../../pg_documentdb_gw/documentdb_gateway_core" }
+
+# Its own workspace: pg_documentdb_gw/Cargo.toml (upstream, never edited) does not list this
+# crate. The tokio-postgres/deadpool/nacelle patches upstream's gateway needs come from the
+# repo root's .cargo/config.toml, which applies to every cargo invocation under the tree.
+[workspace]
+members = ["."]
+
+[profile.release]
+debug = 1
+
+[[bin]]
+name = "gw_parse_request"
+path = "fuzz_targets/gw_parse_request.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "gw_bson_text"
+path = "fuzz_targets/gw_bson_text.rs"
+test = false
+doc = false
+bench = false

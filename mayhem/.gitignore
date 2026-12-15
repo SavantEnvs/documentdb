@@ -1,0 +1,3 @@
+# cargo build output of the additive crates; build.sh regenerates it.
+fuzz/target/
+kat/target/

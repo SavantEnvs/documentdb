@@ -1,0 +1,18 @@
+[package]
+name = "documentdb-gateway-kat"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+futures = { version = "0.3", default-features = false, features = ["executor"] }
+bytes = "1"
+documentdb_gateway_core = { path = "../../pg_documentdb_gw/documentdb_gateway_core" }
+
+# Own workspace, see mayhem/fuzz/Cargo.toml.
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "kat"
+path = "src/main.rs"
